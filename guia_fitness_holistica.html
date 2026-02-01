@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🌸 Guía de Recomposición Corporal</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',sans-serif;background:#0d1117;color:#e6e8eb;min-height:100vh;-webkit-font-smoothing:antialiased;}
+  ::-webkit-scrollbar{width:0;height:0;}
+  .header{background:linear-gradient(135deg,#1a0a1e 0%,#0d1117 100%);padding:28px 20px 22px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid #1e2a3a;}
+  .header .glow{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(232,85,109,0.12) 0%,transparent 70%);pointer-events:none;}
+  .header .ring1{position:absolute;top:10px;right:20px;width:60px;height:60px;border-radius:50%;border:1px solid rgba(232,85,109,0.15);}
+  .header .ring2{position:absolute;bottom:5px;left:30px;width:35px;height:35px;border-radius:50%;border:1px solid rgba(124,111,207,0.2);}
+  .header .flower{font-size:36px;filter:drop-shadow(0 0 12px rgba(232,85,109,0.4));margin-bottom:6px;}
+  .header h1{font-size:20px;font-weight:800;letter-spacing:3px;text-transform:uppercase;background:linear-gradient(135deg,#e8556d,#c9b8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .header .subtitle{font-size:12px;color:#5a6a7a;letter-spacing:1px;margin-top:6px;}
+  .fase-badge{display:inline-flex;align-items:center;gap:8px;border-radius:20px;padding:6px 14px;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:1px;}
+  .fase-badge .fase-dia{font-size:10px;color:#5a6a7a;}
+  .tabs{display:flex;overflow-x:auto;gap:6px;padding:10px 14px;background:#0d1117;position:sticky;top:0;z-index:10;border-bottom:1px solid #1e2a3a;}
+  .tab-btn{flex:0 0 auto;border-radius:20px;color:#7a8a9a;padding:7px 14px;font-size:11.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all 0.3s;border:1px solid #1e2a3a;background:transparent;}
+  .tab-btn.active{background:linear-gradient(135deg,#e8556d,#c94277);color:#fff;border:none;font-weight:700;box-shadow:0 2px 14px rgba(232,85,109,0.35);}
+  .tab-btn:hover:not(.active){opacity:0.8;}
+  .content{padding:18px 16px 50px;max-width:540px;margin:0 auto;}
+  .panel{display:none;}.panel.active{display:block;}
+  .card{background:#111820;border-radius:16px;border:1px solid #1e2a3a;overflow:hidden;margin-bottom:14px;}
+  .card-header{padding:14px 18px;border-bottom:1px solid #1e2a3a;display:flex;align-items:center;gap:8px;}
+  .card-header .icon{font-size:18px;}
+  .card-header .title{font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;}
+  .card-body{padding:18px;}
+  .profile-row{display:flex;justify-content:space-between;padding:9px 18px;border-bottom:1px solid #1a2332;}
+  .profile-row .label{font-size:13px;color:#5a6a7a;}
+  .profile-row .value{font-size:13px;font-weight:600;color:#f9e784;}
+  .macro-item{margin-bottom:16px;}
+  .macro-top{display:flex;justify-content:space-between;margin-bottom:6px;}
+  .macro-top .name{font-size:13px;}
+  .macro-top .val{font-size:13px;font-weight:700;}
+  .macro-top .pct{font-size:10px;opacity:0.5;}
+  .macro-bar-bg{background:#1a2332;border-radius:6px;height:7px;overflow:hidden;}
+  .macro-bar-fill{height:100%;border-radius:6px;}
+  .fase-card{border-radius:16px;padding:18px;margin-bottom:14px;}
+  .fase-card .fase-title{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .fase-card .fase-title .emoji{font-size:22px;}
+  .fase-card .fase-title span{font-weight:700;font-size:14px;}
+  .fase-card p{font-size:13px;color:#8a9aaa;line-height:1.6;}
+  .challenge-item{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #1a2332;}
+  .challenge-dot{width:6px;height:6px;border-radius:50%;background:#e8556d;flex-shrink:0;}
+  .challenge-item span{font-size:12.5px;color:#8a9aaa;}
+  .mental-card{background:#111820;border-radius:16px;padding:18px;margin-bottom:12px;}
+  .mental-card .mental-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .mental-card .mental-head .emoji{font-size:22px;}
+  .mental-card .mental-head h4{font-size:14px;font-weight:700;margin:0;}
+  .mental-card p{font-size:12.5px;color:#8a9aaa;line-height:1.65;}
+  .breath-steps{background:#0d1117;border-radius:10px;padding:14px;margin-bottom:12px;}
+  .breath-step{display:flex;align-items:center;gap:8px;padding:5px 0;}
+  .breath-step-num{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;background:#84f0d320;color:#84f0d3;}
+  .breath-step span{font-size:12px;color:#7a8a9a;}
+  .breath-box{background:#0d1117;border-radius:14px;padding:20px;text-align:center;border:1px solid #1e2a3a;}
+  .breath-circle{width:100px;height:100px;border-radius:50%;margin:0 auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all 0.5s ease;}
+  .breath-circle .phase-label{font-size:11px;font-weight:700;letter-spacing:1px;}
+  .breath-circle .phase-num{font-size:22px;font-weight:800;}
+  .breath-cycle-text{font-size:11px;color:#5a6a7a;}
+  .breath-start-btn{background:linear-gradient(135deg,#84f0d3,#2ecc71);border:none;border-radius:24px;color:#0d1117;padding:10px 28px;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px;}
+  .breath-close-btn{background:#1e2a3a;border:none;border-radius:20px;color:#e6e8eb;padding:8px 24px;cursor:pointer;font-size:12px;}
+  .nutri-banner{background:linear-gradient(135deg,#111820,#0d1117);border-radius:16px;border:1px solid rgba(46,204,113,0.3);padding:16px;margin-bottom:14px;}
+  .nutri-banner .nutri-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .nutri-banner p{font-size:12px;color:#7a8a9a;line-height:1.6;}
+  .fase-nutri-indicator{border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .fase-nutri-indicator .fn-title{font-size:11px;font-weight:700;letter-spacing:0.5px;}
+  .fase-nutri-indicator .fn-desc{font-size:11px;color:#5a6a7a;margin-top:2px;}
+  .meal-btn{width:100%;background:#111820;border:1px solid #1e2a3a;border-radius:14px;color:#e6e8eb;padding:14px 16px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;transition:background 0.2s;margin-bottom:4px;}
+  .meal-btn:hover{background:#151d28;}
+  .meal-btn .meal-left{display:flex;align-items:center;gap:12px;}
+  .meal-btn .meal-emoji{font-size:22px;}
+  .meal-btn .meal-name{font-weight:600;font-size:14px;}
+  .meal-btn .meal-time{font-size:11px;color:#5a6a7a;margin-top:2px;}
+  .meal-btn .meal-arrow{font-size:16px;color:#5a6a7a;transition:transform 0.3s;display:inline-block;}
+  .meal-btn.open .meal-arrow{transform:rotate(180deg);}
+  .meal-body{background:#0d1117;border-radius:0 0 14px 14px;padding:16px;border:1px solid #1e2a3a;border-top:none;margin-top:-6px;display:none;}
+  .meal-body.open{display:block;}
+  .meal-fase-nota{border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:11px;font-weight:600;}
+  .meal-option{margin-bottom:10px;padding:12px;background:#111820;border-radius:10px;border:1px solid #1a2332;}
+  .meal-option .opt-name{font-size:11px;font-weight:700;letter-spacing:0.5px;margin-bottom:5px;}
+  .meal-option .opt-items{font-size:12.5px;color:#9aabb8;line-height:1.55;}
+  .meal-tip{margin-top:10px;padding:8px 12px;background:#1a2332;border-radius:8px;font-size:11px;color:#5a6a7a;}
+  .hydration-card{background:#111820;border-radius:16px;border:1px solid #1e2a3a;padding:18px;margin-top:14px;}
+  .hydration-card .hydra-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+  .hydration-card p{font-size:12.5px;color:#8a9aaa;line-height:1.6;}
+  .day-selector{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;}
+  .day-btn{flex:0 0 auto;border-radius:12px;color:#fff;padding:8px 11px;cursor:pointer;min-width:66px;text-align:center;transition:all 0.3s;border:1px solid #1e2a3a;background:#111820;}
+  .day-btn.active{border:none;}
+  .day-btn .day-name{font-size:10px;font-weight:700;letter-spacing:0.5px;}
+  .day-btn .day-pct{font-size:8px;opacity:0.7;margin-top:2px;}
+  .day-header{border-radius:16px 16px 0 0;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;}
+  .day-header .day-title{font-weight:800;font-size:18px;letter-spacing:1px;}
+  .day-header .day-type{font-size:12px;opacity:0.85;margin-top:2px;}
+  .day-header .day-emoji{font-size:26px;}
+  .day-inicio{background:#1a2332;padding:12px 18px;border-left:3px solid;display:flex;gap:10px;align-items:flex-start;}
+  .day-inicio .inicio-icon{font-size:18px;}
+  .day-inicio .inicio-title{font-size:11px;font-weight:700;letter-spacing:0.5px;margin-bottom:3px;}
+  .day-inicio .inicio-desc{font-size:12px;color:#9aabb8;line-height:1.5;}
+  .mob-section{background:#111820;border-bottom:1px solid #1e2a3a;}
+  .mob-btn{width:100%;background:transparent;border:none;color:#e6e8eb;padding:12px 18px;cursor:pointer;text-align:left;display:flex;justify-content:space-between;align-items:center;}
+  .mob-btn .mob-left{display:flex;align-items:center;gap:10px;}
+  .mob-btn .mob-emoji{font-size:18px;}
+  .mob-btn .mob-name{font-size:13px;font-weight:600;}
+  .mob-btn .mob-sub{font-size:11px;color:#5a6a7a;}
+  .mob-list{padding:0 18px 12px;}
+  .mob-item{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #1a2332;}
+  .mob-item .mob-item-name{font-size:11.5px;color:#7a8a9a;}
+  .mob-item .mob-item-time{font-size:11px;color:#5a6a7a;}
+  .block-section{background:#111820;border-bottom:1px solid #1e2a3a;}
+  .block-header{padding:12px 18px;background:#0d1117;border-bottom:1px solid #1e2a3a;}
+  .block-header .block-name{font-size:12px;font-weight:700;letter-spacing:0.8px;}
+  .block-header .block-desc{font-size:11px;color:#5a6a7a;margin-top:3px;line-height:1.5;}
+  .ex-row{padding:12px 18px;border-bottom:1px solid #1a2332;transition:background 0.3s;}
+  .ex-row.done{background:#0d1117;}
+  .ex-row .ex-inner{display:flex;gap:12px;align-items:flex-start;}
+  .ex-row input[type=checkbox]{width:18px;height:18px;margin-top:2px;cursor:pointer;flex-shrink:0;accent-color:#e8556d;}
+  .ex-row .ex-content{flex:1;}
+  .ex-row .ex-name{font-size:13px;font-weight:600;color:#e6e8eb;transition:all 0.3s;}
+  .ex-row.done .ex-name{font-weight:400;text-decoration:line-through;color:#4a5a6a;}
+  .ex-tags{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap;}
+  .ex-tag{font-size:10.5px;padding:2px 8px;border-radius:10px;}
+  .ex-tag.reps{font-weight:600;}
+  .ex-tag.peso,.ex-tag.tempo{background:#1a2332;color:#9aabb8;}
+  .ex-nota{margin-top:6px;background:#0d1117;border-radius:6px;padding:5px 10px;border:1px solid #1a2332;font-size:10.5px;color:#5a6a7a;font-style:italic;}
+  .cardio-final{background:#0d1117;border-radius:0 0 16px 16px;border:1px solid #1e2a3a;border-top:none;padding:14px 18px;}
+  .cardio-final .cardio-inner{display:flex;align-items:center;gap:10px;}
+  .cardio-final .cardio-emoji{font-size:20px;}
+  .cardio-final .cardio-title{font-size:11px;font-weight:700;letter-spacing:0.8px;}
+  .cardio-final .cardio-desc{font-size:12px;color:#9aabb8;margin-top:3px;}
+  .carta-wrapper{background:linear-gradient(135deg,#1a0a1e,#111820);border-radius:16px;border:1px solid rgba(232,85,109,0.3);overflow:hidden;margin-bottom:16px;}
+  .carta-header{background:linear-gradient(135deg,#e8556d,#c94277);padding:14px 20px;display:flex;align-items:center;gap:10px;}
+  .carta-header .icon{font-size:20px;}
+  .carta-header .title{font-weight:700;font-size:14px;letter-spacing:1px;color:#fff;}
+  .carta-body{padding:22px 20px;}
+  .carta-quote{font-size:13.5px;color:#c9b8ff;font-style:italic;line-height:1.8;text-align:center;font-weight:300;margin-bottom:14px;}
+  .carta-items{border-top:1px solid #1e2a3a;padding-top:18px;}
+  .carta-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #1a2332;align-items:flex-start;}
+  .carta-item:last-child{border-bottom:none;}
+  .carta-item .icon{font-size:18px;flex-shrink:0;}
+  .carta-item p{font-size:12.5px;color:#9aabb8;line-height:1.6;}
+  .carta-firma{margin-top:24px;text-align:center;padding-top:18px;border-top:1px solid #1e2a3a;}
+  .carta-firma .firma-text{font-size:28px;color:#e8556d;font-style:italic;font-family:Georgia,serif;margin-bottom:4px;}
+  .carta-firma .firma-sub{font-size:11px;color:#5a6a7a;}
+  .supp-card{background:#111820;border-radius:16px;border:1px solid #1e2a3a;overflow:hidden;}
+  .supp-header{padding:14px 18px;background:#0d1117;border-bottom:1px solid #1e2a3a;display:flex;align-items:center;gap:8px;}
+  .supp-header .icon{font-size:18px;}
+  .supp-header .title{font-weight:700;font-size:13px;color:#f39c12;letter-spacing:1px;text-transform:uppercase;}
+  .supp-item{padding:18px;border-bottom:1px solid #1a2332;}
+  .supp-item:last-child{border-bottom:none;}
+  .supp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+  .supp-name{font-size:14px;font-weight:700;}
+  .supp-moment{font-size:11px;color:#5a6a7a;margin-top:2px;}
+  .supp-dose{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:600;white-space:nowrap;}
+  .supp-desc{font-size:12px;color:#7a8a9a;line-height:1.6;}
+  .nota-final{background:linear-gradient(135deg,#1a0a1e,#0d1117);border-radius:16px;border:1px solid rgba(232,85,109,0.2);padding:20px;text-align:center;margin-top:16px;}
+  .nota-final .emoji{font-size:32px;margin-bottom:8px;}
+  .nota-final p{font-size:13px;color:#c9b8ff;line-height:1.8;font-style:italic;}
+  @keyframes breathIn{0%{transform:scale(0.85)}100%{transform:scale(1.15)}}
+  @keyframes breathOut{0%{transform:scale(1.15)}100%{transform:scale(0.85)}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="glow"></div><div class="ring1"></div><div class="ring2"></div>
+  <div class="flower">🌸</div>
+  <h1>Guía de Recomposición</h1>
+  <div class="subtitle">HOLÍSTICA · PERSONALIZADA · CON AMOR PROPIO</div>
+  <div class="fase-badge" id="faseBadge"></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="content">
+  <div class="panel active" id="panel-perfil"></div>
+  <div class="panel" id="panel-mental"></div>
+  <div class="panel" id="panel-nutricion"></div>
+  <div class="panel" id="panel-entreno"></div>
+  <div class="panel" id="panel-compromisos"></div>
+</div>
+<script>
+const P={age:28,height:163,weight:66,fatPct:34};
+P.fatMass=(P.weight*P.fatPct/100).toFixed(1);
+P.leanMass=(P.weight-P.fatMass).toFixed(1);
+const bmi=(P.weight/Math.pow(P.height/100,2)).toFixed(1);
+const tdee=Math.round((10*P.weight+6.25*P.height-5*P.age-161)*1.55);
+const targetCal=tdee-200;
+const protein=120,fat=58;
+const carbs=Math.round((targetCal-protein*4-fat*9)/4);
+function getFase(){
+  const inicio=new Date(2026,0,30),hoy=new Date();
+  const diff=Math.round((hoy-inicio)/(1000*60*60*24));
+  const dia=((diff%28)+28)%28;
+  if(dia<5)return{nombre:"Menstrual",dias:"Día "+(dia+1)+" de 5",color:"#e8556d",desc:"Energía baja. Prioriza proteína, reduce peso si es necesario. Sé amable contigo misma.",emoji:"🌹"};
+  if(dia<14)return{nombre:"Folicular",dias:"Día "+(dia-4)+" de 9",color:"#f39c12",desc:"Energía crece. Aumenta progresivamente el peso. Es tu mejor fase para rendimiento.",emoji:"🌻"};
+  if(dia<17)return{nombre:"Ovulación",dias:"Día "+(dia-13)+" de 3",color:"#2ecc71",desc:"Peak de energía y fuerza. Entrena con intensidad máxima. Aprovecha este momento.",emoji:"✨"};
+  return{nombre:"Luteal",dias:"Día "+(dia-16)+" de 11",color:"#7c6fcf",desc:"Energía desciende. Mantén consistencia pero no te exijas más. Más proteína, menos azúcar.",emoji:"🌙"};
+}
+const fase=getFase();
+const warmup=[{n:"Rotación de tobillos",t:"30 seg c/lado"},{n:"Rotación de rodillas",t:"30 seg c/lado"},{n:"Rotación de caderas",t:"45 seg c/lado"},{n:"Cat-cow en cuadrupedia",t:"1 min"},{n:"Hip circles suaves",t:"45 seg c/lado"},{n:"Squats suaves sin peso",t:"10 reps"},{n:"Lunges alternados suaves",t:"8 c/lado"},{n:"Arm circles",t:"30 seg c/dirección"}];
+const dias=[
+{dia:"LUNES",tipo:"Piernas & Glutes",color:"#e8556d",cardio:"Caminata inclinada 15-20 min | Intensidad suave",inicio:null,bloques:[
+{n:"Bloque 1 — Triple Estación Sumo",d:"3 rondas sin descanso entre estaciones. Tiempo bajo tensión máximo. Enfoque en piernas y glutes.",e:[
+{n:"Sentadilla sumo con mancuernas",r:"15 reps",p:"20 lbs",t:"Bajada lenta 3 seg",nota:"Rodillas hacia afuera, espalda recta"},
+{n:"Sentadilla sumo con mancuernas",r:"12 reps",p:"30 lbs",t:"Control total",nota:"Aumenta el peso, siente la tensión"},
+{n:"Sentadilla sumo con mancuernas",r:"10 reps LENTAS",p:"40 lbs",t:"3-1-2 | Iso arriba",nota:"Máxima tensión en piernas y glutes. Cada rep cuenta."}]},
+{n:"Bloque 2 — Extension de Cuádriceps",d:"3 a 4 series continuas. Tempo 3-1-2. En la rep 10 sostén 10 seg isométrica arriba, luego otras 10 reps y otra pausa de 10 seg.",e:[
+{n:"Extension de cuádriceps",r:"10 reps + 10 seg ISO",p:"Peso medio",t:"3-1-2",nota:"Aprieta el cuádriceps arriba. La pausa isométrica quema."},
+{n:"Extension de cuádriceps (continuación)",r:"10 reps + 10 seg ISO",p:"Mismo peso",t:"3-1-2",nota:"Sin descanso completo. Deja que el músculo sienta la fatiga."}]},
+{n:"Bloque 3 — Tijera Estática",d:"3 a 4 series. Mancuernas o disco en la espalda. Control total en cada rep.",e:[
+{n:"Tijera estática con carga",r:"10 reps por pierna",p:"Mancuernas / disco",t:"Bajada controlada",nota:"Rodilla trasera cerca del suelo. Mantén el torso recto."}]},
+{n:"Bloque 4 — Sentadilla Libre Pesada",d:"3 a 4 series. 75-85% de tu carga máxima. Enfoque absoluto en técnica y control.",e:[
+{n:"Sentadilla libre con barra",r:"10 reps",p:"75-85% 1RM",t:"Técnica perfecta",nota:"No sacrifiques la forma por el peso. Cada rep es un ritual."}]}]},
+{dia:"MARTES",tipo:"Espalda & Bíceps",color:"#7c6fcf",cardio:null,inicio:"10 minutos de salto con cuerda — intensidad moderada, ritmo constante.",bloques:[
+{n:"Superset 1 — Remo + Martillo",d:"3 rondas. Descanso mínimo entre ejercicios, 60-90s entre rondas.",e:[
+{n:"Remo con barra",r:"12 reps",p:"Control total",t:"Tira del codo",nota:"Espalda recta, no redondees."},
+{n:"Biceps martillo con mancuernas",r:"12 reps",p:"Peso medio",t:"Baja lento",nota:"Pulgar hacia arriba durante todo."}]},
+{n:"Superset 2 — Remo Individual + Biceps",d:"3 rondas. Mismo esquema de descanso.",e:[
+{n:"Remo individual con mancuerna",r:"12 reps c/lado",p:"Pesada",t:"Codo hacia arriba",nota:"Aprieta la espalda en la parte alta."},
+{n:"Biceps con barra o predicador",r:"12 reps",p:"Medio",t:"3-1-1",nota:"No uses impulso. Movimiento puro."}]},
+{n:"Superset 3 — Pull-over + Biceps Individual",d:"3 rondas.",e:[
+{n:"Pull-over con polea",r:"12 reps",p:"Medio-alto",t:"Arco controlado",nota:"Siente el estiramiento en los dorsales."},
+{n:"Biceps individual con mancuerna",r:"10 reps c/lado",p:"Medio",t:"Controlado",nota:"Codo fijo, solo mueve el antebrazo."}]},
+{n:"HIIT Final — Superset 4",d:"Remo individual + plancha alternada + burpees. Por tiempo: 40 seg trabajo / 20 seg descanso. 3 rondas completas.",e:[
+{n:"Remo individual con plancha",r:"40 seg",p:"Mancuernas",t:"Explosivo",nota:"Planta los pies, remo + plancha alternado."},
+{n:"Plancha alternando codos y manos",r:"40 seg",p:"—",t:"Ritmo rápido",nota:"Core apretado. No dejes caer las caderas."},
+{n:"Burpees",r:"40 seg",p:"—",t:"Máxima intensidad",nota:"Usa la app para el timer. Deja todo en cada ronda."}]}]},
+{dia:"MIÉRCOLES",tipo:"Glutes Focus",color:"#2ecc71",cardio:"Caminata suave 15-20 min | Paso lento, ritmo relajado",inicio:"Activación de glutes con bandas — 2 rondas: clamshells 15 reps, lateral band walks 15 reps c/lado, glute bridges con banda 15 reps.",bloques:[
+{n:"Bloque 1 — Hip Thrust Progresivo",d:"3 rondas. Sube el peso a cada ronda. Estructura: 10 levantamientos completos → 10 pulsos → 10 segundos isométricos arriba.",e:[
+{n:"Hip thrust — Ronda 1",r:"10 full + 10 pulsos + 10 seg ISO",p:"Medio",t:"Aprieta glute arriba",nota:"Sostén la contracción. Siente cada fibra."},
+{n:"Hip thrust — Ronda 2",r:"10 full + 10 pulsos + 10 seg ISO",p:"+ Más peso",t:"Mismo esquema",nota:"El peso sube, la intensidad sube."},
+{n:"Hip thrust — Ronda 3",r:"10 full + 10 pulsos + 10 seg ISO",p:"+ Máximo",t:"Mismo esquema",nota:"Esta es tu ronda. Deja todo aquí."}]},
+{n:"Bloque 2 — Bulgarian Split Squat",d:"3 rondas. Pesadas con control total. Tiempo bajo tensión.",e:[
+{n:"Bulgarian split squat",r:"10 reps por pierna",p:"Pesada",t:"3-1-1",nota:"Rodilla trasera abajo casi toca. Torso recto."}]},
+{n:"Bloque 3 — Estocada sobre Banco",d:"3 rondas.",e:[
+{n:"Estocada sobre banco alternada",r:"12 reps por pierna",p:"Mancuernas o sin peso",t:"Bajada controlada",nota:"Paso grande hacia el banco. Rodilla no pase los pies."}]},
+{n:"Bloque 4 — Aductor & Abductor",d:"3 rondas cada máquina.",e:[
+{n:"Aductor (máquina)",r:"12-15 reps",p:"Medio-alto",t:"Control en la bajada",nota:"No dejes caer las piernas. Junta lento."},
+{n:"Abductor (máquina)",r:"12-15 reps",p:"Medio-alto",t:"Control total",nota:"Siente el glute medio activarse."}]}]},
+{dia:"JUEVES",tipo:"Hombros & Tríceps",color:"#f39c12",cardio:null,inicio:"10 minutos de salto con cuerda — ritmo moderado-alto, calentamiento progresivo.",bloques:[
+{n:"Superset 1 — Press + Elevación Lateral",d:"3 rondas. Descanso mínimo entre ejercicios.",e:[
+{n:"Press militar con mancuernas",r:"10 reps",p:"Pesado",t:"Control en la bajada",nota:"No arquees la espalda. Exhala al subir."},
+{n:"Elevaciones laterales",r:"12 reps",p:"Medio",t:"Codos ligeramente flexionados",nota:"No sube por encima de los hombros."}]},
+{n:"Superset 2 — Press Incline + Triceps Dips",d:"3 rondas.",e:[
+{n:"Press incline con mancuernas",r:"10 reps",p:"Medio-alto",t:"3-1-1",nota:"Ángulo 30-45°. Aprieta el pectoral al subir."},
+{n:"Triceps dips en banco",r:"10-12 reps",p:"Corporal o con carga",t:"Bajada lenta",nota:"Codos cerca del cuerpo. Espalda cerca del banco."}]},
+{n:"Superset 3 — Elevación Frontal + Triceps Cable",d:"3 rondas.",e:[
+{n:"Elevación frontal con mancuernas",r:"12 reps",p:"Medio",t:"Subida controlada",nota:"Palmas hacia abajo. Codo ligeramente flexionado."},
+{n:"Triceps con polea (overhead o pushdown)",r:"12 reps",p:"Medio",t:"Extension completa",nota:"Aprieta el tríceps en abajo/arriba."}]},
+{n:"HIIT Final — Abs & Cardio",d:"40 seg trabajo / 20 seg descanso. 3 rondas completas.",e:[
+{n:"Crunches con cable o banda",r:"40 seg",p:"—",t:"Rápido y controlado",nota:"No uses el cuello. Siente el core."},
+{n:"Plank con toque de rodilla",r:"40 seg",p:"—",t:"Alternado",nota:"Caderas estables, no las dejes caer."},
+{n:"Mountain climbers",r:"40 seg",p:"—",t:"Máxima velocidad",nota:"Core apretado. Piernas traen al pecho."},
+{n:"Burpees o jumping jacks",r:"40 seg",p:"—",t:"Todo lo que puedas",nota:"Última ronda. Deja todo."}]}]},
+{dia:"VIERNES",tipo:"Día Libre — Tu Elección",color:"#1abc9c",cardio:null,inicio:null,bloques:[
+{n:"Este día es tuyo",d:"Elige lo que necesites: descanso activo, caminar, yoga, o repetir un día que quieras reforzar. Escucha a tu cuerpo.",e:[
+{n:"Opción A: Descanso activo",r:"Caminata 30-40 min",p:"—",t:"—",nota:"Al aire libre si puedes. Respira, observa."},
+{n:"Opción B: Yoga / Stretching",r:"30-45 min",p:"—",t:"—",nota:"Enfócate en caderas, espalda y recuperación mental."},
+{n:"Opción C: Repetir día favorito",r:"Tu elección",p:"—",t:"—",nota:"Si quieres más trabajo, vuelve a un día que te gusten los ejercicios."}]}]}
+];
+const comidas=[
+{meal:"Al despertar",time:"Primer alimento del día",icon:"🌤️",color:"#f39c12",fn:"Fase luteal/menstrual: Prioriza proteína, evita azúcares.",o:[{n:"Opción A",i:"2 huevos revueltos + 1 tortilla integral + ½ aguacate + fruta (manzana)"},{n:"Opción B",i:"Avena sin azúcar + frutas + 1 cdta mantequilla de almendras + 1 huevo duro + proteína en polvo mezclada"}],tip:"Este es tu desayuno real. La proteína aquí controla el hambre las próximas horas."},
+{meal:"Comida principal",time:"4-5 horas después de despertar",icon:"🍽️",color:"#e74c3c",fn:"Máxima proteína del día. Ajusta carbohidrato según fase hormonal.",o:[{n:"Opción A",i:"Chicken breast a la plancha (150g) + arroz integral ¾ taza + brócoli al vapor + salsa casera"},{n:"Opción B",i:"Bistec de res (150g) + papa al horno pequeña + ensalada grande con aceite de oliva y limón"},{n:"Opción C",i:"Tacos de pollo x2-3 en tortilla integral + guacamole + verduras crudas. Sin salsas azucaradas."}],tip:"Aquí va el 40% de tu proteína diaria. Si estás en fase luteal, reduce un poco el carbo y sube la verdura."},
+{meal:"Pre-entrenamiento",time:"1-1.5 horas antes de entrenar",icon:"⚡",color:"#7c6fcf",fn:"Carbohidrato ligero para energía. No comas pesado.",o:[{n:"Opción A",i:"1 plátano + 1 cdta mantequilla de almendras + ¼ taza avena"},{n:"Opción B",i:"Fruta + yogur natural sin azúcar + puñado de nueces"}],tip:"Carbo + grasa sana = energía sostenida para el entrenamiento."},
+{meal:"Post-entrenamiento / Cena",time:"Después de entrenar (noche)",icon:"🌙",color:"#e8556d",fn:"Post entreno necesita proteína inmediata para recuperación muscular.",o:[{n:"Opción A",i:"Pollo al horno (150g) + verduras asadas (calabacita, zanahoria, cebolla) + ½ taza arroz o camote pequeño"},{n:"Opción B",i:"Atún en agua + ensalada grande + aguacate + huevos duros + 1 tortilla integral"},{n:"Opción C",i:"Taco bowl: carne molida condimentada + repollo, jitomate, aguacate. Sin tortilla o con 1 integral."}],tip:"Si es muy tarde, reduce el carbohidrato al mínimo y sube la proteína. Los músculos se reconstruyen de noche."},
+{meal:"Snack nocturno (si necesita)",time:"Solo si hay hambre real",icon:"🌛",color:"#1abc9c",fn:"Proteína alta. Mínimo carbohidrato.",o:[{n:"Opción A",i:"Cottage cheese + fruta pequeña"},{n:"Opción B",i:"3 claras de huevo revueltas + aguacate"},{n:"Opción C",i:"Shake de proteína limpia + puñado de nueces"}],tip:"Proteína en la noche mantiene los músculos reconstruyéndose mientras duermes."}
+];
+const mentales=[
+{title:"Amor Propio Primero",icon:"💛",color:"#f9e784",desc:"No entrenas por castigo ni por culpa. Entrenas porque te amas y quieres sentirte fuerte y viva. Cada repetición es un regalo que le das a ti misma."},
+{title:"Visualización Diaria",icon:"🪞",color:"#c9b8ff",desc:"Antes de dormir, cierra los ojos 2 minutos. Imagínate en esa ropa que quieres usar. Siente la confianza, la fuerza, la definición. Tu mente crea la hoja de ruta."},
+{title:"Respiración Consciente",icon:"🌬️",color:"#84f0d3",desc:"5 minutos al día, todos los días. Técnica: Inhala por la nariz 4 segundos → Sostén 4 segundos → Exhala por la boca 6 segundos. Esto regula el cortisol (la hormona del estrés) que en horario nocturno tiende a estar alta. Es tuyo, es libre, es poderoso.",isBreath:true,pasos:["Siéntate o acóstate cómoda","Inhala por la nariz: 4 segundos","Sostén el aire: 4 segundos","Exhala por la boca: 6 segundos","Repite 8-10 ciclos completos","Hazlo al despertar o antes de dormir"]},
+{title:"Ritmo Circadiano",icon:"🌙",color:"#7ec8e3",desc:"Trabajar de noche altera tus hormonas. Cuando puedas, expónte al sol en las horas de luz. Mantén horarios de comida consistentes. Tu cuerpo se adapta a la rutina, no al reloj."},
+{title:"El Alcohol con Estrategia",icon:"🍷",color:"#ff9a76",desc:"No te culpes los fines de semana. Elige opciones más ligeras: vino rojo, spirits sin mezcla azucarada. Una copa está dentro del plan. Lo importante es la consistencia del 85% restante de la semana."},
+{title:"Los Dulces con Control",icon:"🍫",color:"#ffb3c6",desc:"No los elimines, los integras. Cuando se antojen, primero come proteína. Muchas veces ese antojo es hambre de proteína disfrazado. Un capricho a la semana no rompe nada."},
+{title:"Progresión sin Comparación",icon:"📈",color:"#a8e6cf",desc:"Solo compara con la versión de ti de hace 1 semana. Cada kilo más en la barra, cada rep más completa, es una victoria tuya. Nadie más tiene que ver."}
+];
+const suplementos=[
+{nombre:"Proteína en Polvo",dosis:"1-2 scoops/día",momento:"Post entreno o snack",desc:"Limpia, sin azúcar, baja en carbo, cero grasa. Busca whey isolate o plant-based limpio. Lee la etiqueta: si tiene más de 5g de azúcar por serving, no es la correcta.",color:"#e8556d"},
+{nombre:"Vitamina C",dosis:"1000 mg/día",momento:"En la mañana (al despertar)",desc:"Fortalece el sistema inmune, ayuda a la producción de colágeno en la piel y los tejidos musculares. Especialmente importante en Londres por la falta de sol.",color:"#f39c12"},
+{nombre:"Yohimbina Natural",dosis:"Según etiqueta del producto",momento:"En ayuno, antes del entreno (si es posible)",desc:"Suplemento que ayuda a movilizar la grasa, especialmente en zonas de acumulación general. Tómala con el estómago vacío para máximo efecto. No es un milagro, es un apoyo.",color:"#7c6fcf"}
+];
+// STATE
+let activeTab="perfil",activeDia=0,checked={},mobDone={},mealOpen=null;
+// FASE BADGE
+(function(){const b=document.getElementById('faseBadge');b.style.background=fase.color+'15';b.style.border='1px solid '+fase.color+'40';b.innerHTML=fase.emoji+' <span style="color:'+fase.color+';font-weight:700;font-size:11px;letter-spacing:1px;">FASE: '+fase.nombre.toUpperCase()+'</span> <span class="fase-dia">| '+fase.dias+'</span>';})();
+// TABS
+const tabsDef=[{id:"perfil",label:"👤 Perfil"},{id:"mental",label:"🧠 Mental"},{id:"nutricion",label:"🥗 Nutrición"},{id:"entreno",label:"💪 Entreno"},{id:"compromisos",label:"🌸 Compromisos"}];
+(function(){document.getElementById('tabs').innerHTML=tabsDef.map(t=>'<button class="tab-btn'+(t.id===activeTab?' active':'')+'" data-tab="'+t.id+'">'+t.label+'</button>').join('');document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));})();
+function switchTab(id){activeTab=id;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));if(id==='entreno')renderEntreno();if(id==='nutricion')renderNutricion();}
+// PERFIL
+(function(){
+const rows=[["Edad","28 años"],["Altura","163 cm"],["Peso actual","66 kg"],["IMC",bmi],["Masa grasa",P.fatMass+" kg (34%)"],["Masa magra",P.leanMass+" kg"],["TDEE estimado",tdee+" kcal/día"],["Objetivo calórico","~"+targetCal+" kcal/día"]];
+const macros=[{l:"Proteína",v:protein+"g",c:"#e8556d",p:43},{l:"Carbohidrato",v:carbs+"g",c:"#f39c12",p:35},{l:"Grasa",v:fat+"g",c:"#2ecc71",p:22}];
+const ch=["Horario nocturno (trabajo de noche)","Alimentación difícil en la madrugada","Antojo de dulces frecuente","Alcohol los fines de semana","Cambio de país (Colombia → Londres)","Mantener motivación constante"];
+document.getElementById('panel-perfil').innerHTML=
+'<div class="card"><div class="card-header"><span class="icon">📋</span><span class="title" style="color:#e8556d">Datos Base</span></div>'+rows.map(r=>'<div class="profile-row"><span class="label">'+r[0]+'</span><span class="value">'+r[1]+'</span></div>').join('')+'</div>'+
+'<div class="card"><div class="card-header"><span class="icon">🎯</span><span class="title" style="color:#7c6fcf">Macros Diarios</span></div><div class="card-body">'+macros.map(m=>'<div class="macro-item"><div class="macro-top"><span class="name">'+m.l+'</span><span class="val" style="color:'+m.c+'">'+m.v+' <span class="pct">('+m.p+'%)</span></span></div><div class="macro-bar-bg"><div class="macro-bar-fill" style="width:'+m.p+'%;background:linear-gradient(90deg,'+m.c+','+m.c+'88)"></div></div></div>').join('')+'</div></div>'+
+'<div class="fase-card" style="background:'+fase.color+'0a;border:1px solid '+fase.color+'30"><div class="fase-title"><span class="emoji">'+fase.emoji+'</span><span style="color:'+fase.color+'">Fase Actual: '+fase.nombre+'</span></div><p>'+fase.desc+'</p></div>'+
+'<div class="card"><div class="card-header"><span class="icon">⚡</span><span class="title" style="color:#e8556d">Desafíos Identificados</span></div><div style="padding:4px 0 12px 18px">'+ch.map(c=>'<div class="challenge-item"><div class="challenge-dot"></div><span>'+c+'</span></div>').join('')+'</div></div>';
+})();
+// MENTAL
+(function(){
+let html='<div style="background:#111820;border-radius:16px;border:1px solid #1e2a3a;padding:18px;margin-bottom:14px;text-align:center"><p style="font-size:13px;color:#8a9aaa;line-height:1.7">La recomposición corporal empieza en la <span style="color:#c9b8ff;font-weight:600">mente</span>. Estas herramientas están diseñadas para tu vida real.</p></div>';
+mentales.forEach(s=>{
+html+='<div class="mental-card" style="border:1px solid '+s.color+'25"><div class="mental-head"><span class="emoji">'+s.icon+'</span><h4 style="color:'+s.color+'">'+s.title+'</h4></div><p>'+s.desc+'</p>';
+if(s.isBreath){
+html+='<div style="margin-top:16px"><div class="breath-steps">'+s.pasos.map((p,i)=>'<div class="breath-step"><div class="breath-step-num">'+(i+1)+'</div><span>'+p+'</span></div>').join('')+'</div>';
+html+='<div class="breath-box" id="breathBox"><p style="font-size:13px;color:#8a9aaa;margin-bottom:14px">Inicia tu ejercicio de respiración de 5 minutos</p><button class="breath-start-btn" onclick="startBreath()">▶ INICIAR</button></div></div>';
+}
+html+='</div>';
+});
+document.getElementById('panel-mental').innerHTML=html;
+})();
+// BREATH TIMER
+let breathInterval=null;
+function startBreath(){
+let phase='inhala',count=0,cycle=1;
+renderBreathActive(phase,count,cycle);
+breathInterval=setInterval(()=>{
+count++;
+if(phase==='inhala'&&count>=4){phase='sostien';count=0;}
+else if(phase==='sostien'&&count>=4){phase='exhala';count=0;}
+else if(phase==='exhala'&&count>=6){cycle++;if(cycle>8){clearInterval(breathInterval);breathInterval=null;renderBreathDone();return;}phase='inhala';count=0;}
+renderBreathActive(phase,count,cycle);
+},1000);
+}
+function renderBreathActive(phase,count,cycle){
+const colors={inhala:"#84f0d3",sostien:"#f9e784",exhala:"#7ec8e3"};
+const labels={inhala:"INHALA",sostien:"SOSTIEN",exhala:"EXHALA"};
+const c=colors[phase],anim=phase==='inhala'?'breathIn 4s ease-in-out':'breathOut 6s ease-in-out';
+document.getElementById('breathBox').innerHTML=
+'<div class="breath-circle" style="background:radial-gradient(circle,'+c+'25,transparent 70%);border:2px solid '+c+';animation:'+anim+'"><span class="phase-label" style="color:'+c+'">'+labels[phase]+'</span><span class="phase-num" style="color:'+c+'">'+count+'</span></div><div class="breath-cycle-text">Ciclo '+cycle+' de 8</div>';
+}
+function renderBreathDone(){
+document.getElementById('breathBox').innerHTML='<div style="font-size:40px;margin-bottom:8px">✨</div><p style="font-size:14px;color:#2ecc71;font-weight:600;margin-bottom:6px">¡5 minutos completados!</p><p style="font-size:12px;color:#5a6a7a;margin-bottom:14px">Nota cómo te sientes más calmada ahora.</p><button class="breath-close-btn" onclick="resetBreath()">Cerrar</button>';
+}
+function resetBreath(){
+document.getElementById('breathBox').innerHTML='<p style="font-size:13px;color:#8a9aaa;margin-bottom:14px">Inicia tu ejercicio de respiración de 5 minutos</p><button class="breath-start-btn" onclick="startBreath()">▶ INICIAR</button>';
+}
+// NUTRICION
+function renderNutricion(){
+let html='<div class="nutri-banner"><div class="nutri-head"><span style="font-size:16px">🌙</span><span style="font-weight:700;font-size:12px;color:#2ecc71;letter-spacing:1px">PLAN ADAPTADO A HORARIO NOCTURNO</span></div><p>Organizado por secuencia desde que te despiertas. La proteína diaria objetivo es <span style="color:#e8556d;font-weight:600">120g</span>. Cada comida está ajustada a tu fase hormonal actual.</p></div>';
+html+='<div class="fase-nutri-indicator" style="background:'+fase.color+'0d;border:1px solid '+fase.color+'25"><span style="font-size:18px">'+fase.emoji+'</span><div><div class="fn-title" style="color:'+fase.color+'">FASE '+fase.nombre.toUpperCase()+' — Guía nutricional ajustada</div><div class="fn-desc">'+fase.desc+'</div></div></div>';
+comidas.forEach((c,idx)=>{
+html+='<div style="margin-bottom:10px"><button class="meal-btn" id="mealBtn'+idx+'" onclick="toggleMeal('+idx+')"><div class="meal-left"><span class="meal-emoji">'+c.icon+'</span><div><div class="meal-name">'+c.meal+'</div><div class="meal-time">'+c.time+'</div></div></div><span class="meal-arrow">▾</span></button>';
+html+='<div class="meal-body" id="mealBody'+idx+'"><div class="meal-fase-nota" style="background:'+fase.color+'0a;border:1px solid '+fase.color+'20;color:'+fase.color+'">'+fase.emoji+' '+c.fn+'</div>';
+html+=c.o.map(o=>'<div class="meal-option"><div class="opt-name" style="color:'+c.color+'">'+o.n+'</div><div class="opt-items">'+o.i+'</div></div>').join('');
+html+='<div class="meal-tip">💚 '+c.tip+'</div></div></div>';
+});
+html+='<div class="hydration-card"><div class="hydra-head"><span style="font-size:18px">💧</span><span style="font-weight:700;font-size:13px;color:#7ec8e3">Hidratación</span></div><p>Apunta a <strong style="color:#7ec8e3">2 - 2.5 litros</strong> de agua al día. En Londres hace frío y no siempre sientes sed, pero es clave para la recuperación muscular y el metabolismo. Toma agua al despertar, antes de cada comida y durante el entrenamiento.</p></div>';
+document.getElementById('panel-nutricion').innerHTML=html;
+}
+function toggleMeal(idx){
+const btn=document.getElementById('mealBtn'+idx),body=document.getElementById('mealBody'+idx);
+if(mealOpen===idx){mealOpen=null;btn.classList.remove('open');body.classList.remove('open');}
+else{comidas.forEach((_,i)=>{document.getElementById('mealBtn'+i).classList.remove('open');document.getElementById('mealBody'+i).classList.remove('open');});mealOpen=idx;btn.classList.add('open');body.classList.add('open');}
+}
+// ENTRENO
+function getPct(di){const exs=dias[di].bloques.flatMap(b=>b.e);if(!exs.length)return 0;let done=0;exs.forEach((_,i)=>{if(checked[di+'-'+i])done++;});return Math.round(done/exs.length*100);}
+function renderEntreno(){
+const d=dias[activeDia];
+let html='<div class="day-selector">'+dias.map((dy,i)=>'<button class="day-btn'+(i===activeDia?' active':'')+'" style="'+(i===activeDia?'background:'+dy.color+';border:none':'')+';" onclick="switchDay('+i+')"><div class="day-name">'+dy.dia.slice(0,3)+'</div><div class="day-pct">'+getPct(i)+'%</div></button>').join('')+'</div>';
+html+='<div class="day-header" style="background:'+d.color+'"><div><div class="day-title">'+d.dia+'</div><div class="day-type">'+d.tipo+'</div></div><div class="day-emoji">'+(getPct(activeDia)===100?'✅':'🔥')+'</div></div>';
+if(d.inicio)html+='<div class="day-inicio" style="border-left-color:'+d.color+'"><span class="inicio-icon">⏱️</span><div><div class="inicio-title" style="color:'+d.color+'">INICIO DEL ENTRENAMIENTO</div><div class="inicio-desc">'+d.inicio+'</div></div></div>';
+html+='<div class="mob-section"><button class="mob-btn" onclick="toggleMob('+activeDia+')"><div class="mob-left"><span class="mob-emoji">🔄</span><div><div class="mob-name">Movilidad (Warm-up)</div><div class="mob-sub">Siempre antes de los bloques</div></div></div><span style="font-size:14px;color:'+(mobDone[activeDia]?'#2ecc71':'#5a6a7a')+';">'+(mobDone[activeDia]?'✓ Completada':'○ Pendiente')+'</span></button>';
+if(!mobDone[activeDia])html+='<div class="mob-list">'+warmup.map(w=>'<div class="mob-item"><span class="mob-item-name">'+w.n+'</span><span class="mob-item-time">'+w.t+'</span></div>').join('')+'</div>';
+html+='</div>';
+let gIdx=0;
+d.bloques.forEach(bloque=>{
+html+='<div class="block-section"><div class="block-header"><div class="block-name" style="color:'+d.color+'">'+bloque.n+'</div><div class="block-desc">'+bloque.d+'</div></div>';
+bloque.e.forEach((ex)=>{
+const key=activeDia+'-'+gIdx,done=checked[key];
+html+='<div class="ex-row'+(done?' done':'')+'" ><div class="ex-inner"><input type="checkbox" '+(done?'checked':'')+' onchange="toggleEx(\''+key+'\')" /><div class="ex-content"><div class="ex-name">'+ex.n+'</div><div class="ex-tags"><span class="ex-tag reps" style="background:'+d.color+'20;color:'+d.color+'">'+ex.r+'</span>'+(ex.p!=='—'?'<span class="ex-tag peso">⚖️ '+ex.p+'</span>':'')+( ex.t!=='—'?'<span class="ex-tag tempo">⏱️ '+ex.t+'</span>':'')+' </div><div class="ex-nota">💡 '+ex.nota+'</div></div></div></div>';
+gIdx++;
+});
+html+='</div>';
+});
+if(d.cardio)html+='<div class="cardio-final"><div class="cardio-inner"><span class="cardio-emoji">🏃‍♀️</span><div><div class="cardio-title" style="color:'+d.color+'">CARDIO FINAL (15-20 min)</div><div class="cardio-desc">'+d.cardio+'</div></div></div></div>';
+document.getElementById('panel-entreno').innerHTML=html;
+}
+function switchDay(i){activeDia=i;renderEntreno();}
+function toggleMob(di){mobDone[di]=!mobDone[di];renderEntreno();}
+function toggleEx(key){checked[key]=!checked[key];renderEntreno();}
+// COMPROMISOS
+(function(){
+const comp=[
+{icon:"🌹",texto:"Me comprometo a tratar mi cuerpo con amor, no con castigo. Cada entrenamiento es un regalo hacia mí misma."},
+{icon:"💪",texto:"Me comprometo a ser consistente, no perfecta. Los días difíciles también cuentan. Mostrarme es suficiente."},
+{icon:"🥗",texto:"Me comprometo a alimentarme para nutrir, no para castigarme. La proteína es mi aliada, no el enemigo."},
+{icon:"🧠",texto:"Me comprometo a practicar la respiración y la visualización. Mi mente es donde empieza la transformación."},
+{icon:"🌙",texto:"Me comprometo a respetar mi descanso. El sueño y la recuperación son parte del entrenamiento."},
+{icon:"✨",texto:"Me comprometo a celebrar cada avance pequeño. Estoy en un proceso, y cada paso importa."}
+];
+document.getElementById('panel-compromisos').innerHTML=
+'<div class="carta-wrapper"><div class="carta-header"><span class="icon">💌</span><span class="title">TU CARTA DE COMPROMISO</span></div><div class="carta-body">'+
+'<p class="carta-quote">"Esta guía no es un régimen. Es un acuerdo contigo misma."</p>'+
+'<div class="carta-items">'+comp.map(c=>'<div class="carta-item"><span class="icon">'+c.icon+'</span><p>'+c.texto+'</p></div>').join('')+'</div>'+
+'<div class="carta-firma"><div class="firma-text">~ Mi firma ~</div><div class="firma-sub">Este es mi compromiso conmigo misma 🌸</div></div></div></div>'+
+'<div class="supp-card"><div class="supp-header"><span class="icon">💊</span><span class="title">Suplementos Recomendados</span></div>'+
+suplementos.map(s=>'<div class="supp-item"><div class="supp-top"><div><div class="supp-name" style="color:'+s.color+'">'+s.nombre+'</div><div class="supp-moment">⏰ '+s.momento+'</div></div><span class="supp-dose" style="background:'+s.color+'15;color:'+s.color+'">'+s.dosis+'</span></div><p class="supp-desc">'+s.desc+'</p></div>').join('')+'</div>'+
+'<div class="nota-final"><div class="emoji">🌸</div><p>"No estás en una carrera. Estás en un proceso de transformación.<br>La consistencia siempre gana. Y tú ya ganaste al decidir empezar."</p></div>';
+})();
+</script>
+</body>
+</html>
